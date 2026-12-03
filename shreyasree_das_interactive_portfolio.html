@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreyasree Das — Software Engineering Portfolio</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            accent: {
+              50: 'var(--accent-50)',
+              100: 'var(--accent-100)',
+              200: 'var(--accent-200)',
+              300: 'var(--accent-300)',
+              400: 'var(--accent-400)',
+              500: 'var(--accent-500)',
+              600: 'var(--accent-600)',
+              700: 'var(--accent-700)',
+              800: 'var(--accent-800)',
+              900: 'var(--accent-900)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Dynamic Accent Color Tokens */
+    :root, [data-accent="indigo"] {
+      --accent-50: #eef2ff; --accent-100: #e0e7ff; --accent-200: #c7d2fe;
+      --accent-300: #a5b4fc; --accent-400: #818cf8; --accent-500: #6366f1;
+      --accent-600: #4f46e5; --accent-700: #4338ca; --accent-800: #3730a3; --accent-900: #312e81;
+    }
+    [data-accent="cyan"] {
+      --accent-50: #ecfeff; --accent-100: #cffafe; --accent-200: #a5f3fc;
+      --accent-300: #67e8f9; --accent-400: #22d3ee; --accent-500: #06b6d4;
+      --accent-600: #0891b2; --accent-700: #0e7490; --accent-800: #155e75; --accent-900: #164e63;
+    }
+    [data-accent="emerald"] {
+      --accent-50: #ecfdf5; --accent-100: #d1fae5; --accent-200: #a7f3d0;
+      --accent-300: #6ee7b7; --accent-400: #34d399; --accent-500: #10b981;
+      --accent-600: #059669; --accent-700: #047857; --accent-800: #065f46; --accent-900: #064e3b;
+    }
+    [data-accent="violet"] {
+      --accent-50: #f5f3ff; --accent-100: #ede9fe; --accent-200: #ddd6fe;
+      --accent-300: #c4b5fd; --accent-400: #a78bfa; --accent-500: #8b5cf6;
+      --accent-600: #7c3aed; --accent-700: #6d28d9; --accent-800: #5b21b6; --accent-900: #4c1d95;
+    }
+    [data-accent="rose"] {
+      --accent-50: #fff1f2; --accent-100: #ffe4e6; --accent-200: #fecdd3;
+      --accent-300: #fda4af; --accent-400: #fb7185; --accent-500: #f43f5e;
+      --accent-600: #e11d48; --accent-700: #be123c; --accent-800: #9f1239; --accent-900: #881337;
+    }
+
+    /* Glassmorphism & Subtle Background Mesh */
+    .glass {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent-500) 18%, transparent), transparent 65%);
+    }
+    .edit-ring {
+      outline: 2px dashed color-mix(in srgb, var(--accent-500) 55%, transparent);
+      outline-offset: 6px;
+      border-radius: 1rem;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-accent-500/30">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Name -->
+      <a href="#about" class="flex items-center gap-2.5 font-bold text-lg tracking-tight group">
+        <span class="w-8 h-8 rounded-xl bg-accent-600 text-white flex items-center justify-center font-mono text-sm shadow-sm group-hover:scale-105 transition-transform" id="nav-initials">SD</span>
+        <span id="nav-name" class="truncate max-w-[160px] sm:max-w-none">Shreyasree Das</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="px-3 py-2 rounded-lg hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">About</a>
+        <a href="#skills" class="px-3 py-2 rounded-lg hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Skills</a>
+        <a href="#projects" class="px-3 py-2 rounded-lg hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Projects</a>
+        <a href="#education" class="px-3 py-2 rounded-lg hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Education</a>
+        <a href="#achievements" class="px-3 py-2 rounded-lg hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Achievements</a>
+        <a href="#leadership" class="px-3 py-2 rounded-lg hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">Leadership</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle Dark/Light Theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <!-- Edit Mode Toggle -->
+        <button id="edit-mode-toggle" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold bg-accent-600 hover:bg-accent-700 text-white shadow-sm shadow-accent-600/20 transition">
+          <i data-lucide="pencil" class="w-4 h-4"></i>
+          <span id="edit-mode-label">Edit Mode</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open Menu"
+          class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Education</a>
+      <a href="#achievements" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Achievements</a>
+      <a href="#leadership" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Leadership</a>
+    </div>
+  </header>
+
+  <!-- Live Edit Mode Toolbar (Visible only in Edit Mode) -->
+  <div id="edit-toolbar" class="hidden sticky top-16 z-30 glass bg-accent-50/95 dark:bg-slate-900/95 border-b border-accent-200 dark:border-accent-800/60 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-accent-600 text-white">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          Edit Mode Active
+        </span>
+        <!-- Accent Color Picker -->
+        <div class="flex items-center gap-1.5 pl-2 border-l border-slate-300 dark:border-slate-700" title="Accent Color">
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-400 hidden sm:inline">Accent:</span>
+          <button data-accent-pick="indigo" class="w-5 h-5 rounded-full bg-indigo-500 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-transparent hover:scale-110 transition" title="Indigo"></button>
+          <button data-accent-pick="cyan" class="w-5 h-5 rounded-full bg-cyan-500 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-transparent hover:scale-110 transition" title="Cyan"></button>
+          <button data-accent-pick="emerald" class="w-5 h-5 rounded-full bg-emerald-500 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-transparent hover:scale-110 transition" title="Emerald"></button>
+          <button data-accent-pick="violet" class="w-5 h-5 rounded-full bg-violet-500 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-transparent hover:scale-110 transition" title="Violet"></button>
+          <button data-accent-pick="rose" class="w-5 h-5 rounded-full bg-rose-500 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ring-transparent hover:scale-110 transition" title="Rose"></button>
+        </div>
+      </div>
+
+      <!-- Export / Import / Reset Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-export-html" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Clean HTML
+        </button>
+        <button id="btn-export-json" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <i data-lucide="file-json" class="w-3.5 h-3.5"></i> Export JSON
+        </button>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import JSON
+          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="btn-reset-cv" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset to Original CV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Portfolio Content -->
+  <main class="hero-glow">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20 sm:space-y-24">
+
+      <!-- HERO / ABOUT SECTION -->
+      <section id="about" class="scroll-mt-28 relative">
+        <div id="hero-container" class="rounded-3xl p-6 sm:p-10 glass bg-white/75 dark:bg-slate-900/65 border border-slate-200/80 dark:border-slate-800/80 shadow-xl shadow-slate-200/40 dark:shadow-none">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section id="skills" class="scroll-mt-28 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400 font-semibold">Technical Arsenal</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Skills &amp; Technologies</h2>
+          </div>
+          <button id="btn-add-skill-cat" type="button" class="edit-only hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-accent-600 hover:bg-accent-700 text-white transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Category
+          </button>
+        </div>
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="scroll-mt-28 space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400 font-semibold">Featured Work</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Projects</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Category Filter Pills -->
+            <div id="project-filters" class="flex flex-wrap items-center gap-2"></div>
+            <button id="btn-add-project" type="button" class="edit-only hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-accent-600 hover:bg-accent-700 text-white transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Project
+            </button>
+          </div>
+        </div>
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- EDUCATION SECTION -->
+      <section id="education" class="scroll-mt-28 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400 font-semibold">Academic Background</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Education</h2>
+          </div>
+          <button id="btn-add-education" type="button" class="edit-only hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-accent-600 hover:bg-accent-700 text-white transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Education
+          </button>
+        </div>
+        <div id="education-list" class="space-y-5">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS & LEADERSHIP GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- ACHIEVEMENTS SECTION -->
+        <section id="achievements" class="scroll-mt-28 space-y-6">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400 font-semibold">Honors &amp; Ranks</p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Achievements</h2>
+            </div>
+            <button id="btn-add-achievement" type="button" class="edit-only hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-accent-600 hover:bg-accent-700 text-white transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add
+            </button>
+          </div>
+          <div id="achievements-list" class="space-y-3.5">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+
+        <!-- LEADERSHIP / EXTRACURRICULAR SECTION -->
+        <section id="leadership" class="scroll-mt-28 space-y-6">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-accent-600 dark:text-accent-400 font-semibold">Campus &amp; Community</p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Leadership</h2>
+            </div>
+            <button id="btn-add-extra" type="button" class="edit-only hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-accent-600 hover:bg-accent-700 text-white transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add
+            </button>
+          </div>
+          <div id="extra-list" class="space-y-4">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="footer-year"></span> <span id="footer-name">Shreyasree Das</span>. Built with precision.</p>
+      <p class="font-mono text-xs">Interactive Portfolio &bull; Auto-saved Locally</p>
+    </div>
+  </footer>
+
+  <!-- Reusable Editor Modal -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="modal-title" class="text-lg font-bold">Edit</h3>
+        <button id="modal-close" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 max-h-[75vh] overflow-y-auto space-y-4"></div>
+      <div id="modal-footer" class="px-6 py-4 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toast-message">Saved</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT CV DATA (Exact Pre-populated Data for Shreyasree Das)
+    // =========================================================================
+    const STORAGE_KEY = 'shreyasree_das_portfolio_v1';
+
+    const DEFAULT_DATA = {
+      settings: {
+        theme: 'dark',
+        accent: 'indigo'
+      },
+      profile: {
+        name: 'Shreyasree Das',
+        headline: 'Software Engineering Intern, Summer 2027',
+        bio: 'Undergraduate at IIT (BHU) Varanasi pursuing B.Tech in Chemical Engineering with a Minor in Computer Science/IT. Passionate about full-stack engineering, real-time systems, AI/ML applications, and competitive programming.',
+        location: 'Kolkata, India',
+        availability: 'Open to Relocation',
+        phone: '+91 7003211632',
+        email: 'shreyasree.das.che24@itbhu.ac.in',
+        socials: [
+          { id: 'soc-1', label: 'LinkedIn', url: 'https://linkedin.com' },
+          { id: 'soc-2', label: 'GitHub', url: 'https://github.com' },
+          { id: 'soc-3', label: 'Codeforces', url: 'https://codeforces.com' },
+          { id: 'soc-4', label: 'LeetCode', url: 'https://leetcode.com' }
+        ]
+      },
+      skills: [
+        { id: 'sk-1', category: 'Languages', items: ['C++', 'JavaScript', 'Python', 'Java', 'TypeScript', 'SQL'] },
+        { id: 'sk-2', category: 'Frontend', items: ['React.js', 'HTML', 'CSS', 'Tailwind CSS'] },
+        { id: 'sk-3', category: 'Backend', items: ['Node.js', 'Express.js', 'Django', 'REST APIs', 'WebSockets'] },
+        { id: 'sk-4', category: 'Databases & Authentication', items: ['MongoDB', 'MySQL', 'SQLite', 'SQL', 'Firebase Authentication'] },
+        { id: 'sk-5', category: 'Developer Tools', items: ['Git', 'GitHub', 'Docker', 'CI/CD (GitHub Actions)', 'Bash'] },
+        { id: 'sk-6', category: 'AI/ML', items: ['OpenRouter APIs', 'YOLO', 'OpenCV'] }
+      ],
+      projects: [
+        {
+          id: 'proj-1',
+          title: 'AI-Powered Mock Interview Platform',
+          badge: 'Live',
+          liveUrl: '#',
+          repoUrl: '#',
+          dates: 'Jun 2026 – Jul 2026',
+          categories: ['Full-Stack', 'AI/ML'],
+          techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Firebase Authentication', 'OpenRouter AI', 'Tailwind CSS', 'Razorpay'],
+          highlights: [
+            'Developed a full-stack MERN interview platform serving 100+ users, featuring resume parsing, role-specific question generation, voice/text interview rounds, and AI-powered performance evaluation using OpenRouter.',
+            'Implemented Firebase Authentication with persistent sessions to provide secure user access across interview sessions.',
+            'Designed RESTful APIs and MongoDB schemas for user profiles, interview histories, performance reports, and credit-based billing.',
+            'Integrated Razorpay to support payment processing for premium features.'
+          ]
+        },
+        {
+          id: 'proj-2',
+          title: 'Smart Traffic Management System with Emergency Vehicle Prioritization',
+          badge: '',
+          liveUrl: '',
+          repoUrl: '#',
+          dates: 'Apr 2026 – May 2026',
+          categories: ['AI/ML', 'Systems'],
+          techStack: ['Python', 'YOLO', 'OpenCV', 'SQLite'],
+          highlights: [
+            'Implemented YOLO-based emergency vehicle detection using Python and OpenCV, reducing simulated emergency-vehicle waiting time by approximately 40%.',
+            'Developed an adaptive traffic signal algorithm using real-time vehicle density to improve simulated intersection throughput by approximately 30%.',
+            'Designed a SQLite-backed state management system to support continuous traffic updates across 4+ simulated intersections.'
+          ]
+        },
+        {
+          id: 'proj-3',
+          title: 'PrepCorner - Real-Time Collaboration',
+          badge: '',
+          liveUrl: '',
+          repoUrl: '#',
+          dates: 'Feb 2026 – Mar 2026',
+          categories: ['Full-Stack', 'Real-Time'],
+          techStack: ['Django', 'MySQL', 'WebSockets', 'HTML', 'Tailwind CSS', 'JavaScript'],
+          highlights: [
+            'Built a real-time collaborative group chat using Django, MySQL, and WebSockets, supporting 200+ students and handling 500+ messages per day.',
+            'Developed a searchable study-resource library with role-based access control to improve resource discovery and access management.'
+          ]
+        }
+      ],
+      education: [
+        {
+          id: 'edu-1',
+          institution: 'IIT (BHU) Varanasi',
+          location: 'Varanasi, India',
+          degree: 'B.Tech in Chemical Engineering | Minor in Computer Science/IT',
+          duration: 'Aug 2024 – Jun 2028',
+          gpa: '8.97/10.0',
+          coursework: ['Data Structures', 'Algorithms', 'OOP', 'Operating Systems', 'DBMS', 'Machine Learning', 'Open Source Development']
+        }
+      ],
+      achievements: [
+        { id: 'ach-1', text: 'Top 1% performer in JEE ADVANCED and JEE MAINS 2024 out of more than 2 million students.' },
+        { id: 'ach-2', text: 'Secured rank of 20 in WBJEE 2024 out of 150K students.' },
+        { id: 'ach-3', text: 'Finalist (8th) in BNY-Hackathon: Solved PaySync for Transaction Processing and Settlement.' }
+      ],
+      extracurricular: [
+        {
+          id: 'ext-1',
+          organization: 'Business Club',
+          role: 'Event Executive',
+          dates: 'Dec 2025 – Jan 2026',
+          highlights: [
+            'Delivered multiple events for 800+ students, by leading event operations.'
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let state = loadState();
+    let isEditMode = false;
+    let activeProjectFilter = 'All';
+    let toastTimer = null;
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        return { ...cloneDefault(), ...parsed };
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    function saveState(message = 'Changes saved') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showToast(message);
+      } catch (e) {
+        showToast('Could not save to localStorage');
+      }
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyText(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied to clipboard`);
+      } catch (err) {
+        showToast(`Failed to copy ${label}`);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 3. THEME & ACCENT MANAGEMENT
+    // =========================================================================
+    function applyAppearance() {
+      const html = document.documentElement;
+      if (state.settings.theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+      html.setAttribute('data-accent', state.settings.accent || 'indigo');
+
+      document.querySelectorAll('[data-accent-pick]').forEach(btn => {
+        const isSelected = btn.getAttribute('data-accent-pick') === state.settings.accent;
+        btn.classList.toggle('ring-slate-900', isSelected && state.settings.theme === 'light');
+        btn.classList.toggle('dark:ring-white', isSelected);
+        btn.classList.toggle('ring-transparent', !isSelected);
+        btn.classList.toggle('scale-110', isSelected);
+      });
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function getInitials(name) {
+      const parts = (name || 'SD').trim().split(/\s+/);
+      return parts.slice(0, 2).map(p => p[0]?.toUpperCase() || '').join('') || 'SD';
+    }
+
+    function renderAll() {
+      applyAppearance();
+
+      // Navbar & Footer
+      document.getElementById('nav-name').textContent = state.profile.name;
+      document.getElementById('nav-initials').textContent = getInitials(state.profile.name);
+      document.getElementById('footer-name').textContent = state.profile.name;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      document.title = `${state.profile.name} — ${state.profile.headline}`;
+
+      // Edit Mode UI
+      document.getElementById('edit-toolbar').classList.toggle('hidden', !isEditMode);
+      document.getElementById('edit-mode-label').textContent = isEditMode ? 'Done Editing' : 'Edit Mode';
+      document.querySelectorAll('.edit-only').forEach(el => {
+        el.classList.toggle('hidden', !isEditMode);
+      });
+
+      renderHero();
+      renderSkills();
+      renderProjects();
+      renderEducation();
+      renderAchievements();
+      renderExtra();
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderHero() {
+      const p = state.profile;
+      const container = document.getElementById('hero-container');
+      container.classList.toggle('edit-ring', isEditMode);
+
+      const socialIconMap = (label) => {
+        const l = label.toLowerCase();
+        if (l.includes('github')) return 'github';
+        if (l.includes('linkedin')) return 'linkedin';
+        if (l.includes('codeforces') || l.includes('leetcode')) return 'code-2';
+        return 'globe';
+      };
+
+      container.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              ${p.availability ? `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  ${esc(p.availability)}
+                </span>
+              ` : ''}
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-accent-500"></i>
+                ${esc(p.location)}
+              </span>
+            </div>
+            ${isEditMode ? `
+              <button onclick="openProfileModal()" type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-accent-600 hover:bg-accent-700 text-white transition">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Profile &amp; Links
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="space-y-3 max-w-3xl">
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              ${esc(p.name)}
+            </h1>
+            <p class="text-lg sm:text-xl font-semibold text-accent-600 dark:text-accent-400">
+              ${esc(p.headline)}
+            </p>
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${esc(p.bio)}
+            </p>
+          </div>
+
+          <!-- Contact Copy Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="copyText('${esc(p.email)}', 'Email')" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition shadow-sm">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>${esc(p.email)}</span>
+              <i data-lucide="copy" class="w-3.5 h-3.5 opacity-70"></i>
+            </button>
+            <button onclick="copyText('${esc(p.phone)}', 'Phone')" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-accent-500 transition">
+              <i data-lucide="phone" class="w-4 h-4 text-accent-500"></i>
+              <span>${esc(p.phone)}</span>
+              <i data-lucide="copy" class="w-3.5 h-3.5 opacity-60"></i>
+            </button>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800/70">
+            ${p.socials.map(s => `
+              <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100/90 dark:bg-slate-800/80 hover:bg-accent-600 hover:text-white dark:hover:bg-accent-600 text-slate-700 dark:text-slate-200 transition">
+                <i data-lucide="${socialIconMap(s.label)}" class="w-4 h-4"></i>
+                <span>${esc(s.label)}</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-60"></i>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      grid.innerHTML = state.skills.map(cat => `
+        <div class="rounded-2xl p-5 glass bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 hover:border-accent-500/50 transition flex flex-col justify-between gap-4 ${isEditMode ? 'edit-ring' : ''}">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">${esc(cat.category)}</h3>
+              ${isEditMode ? `
+                <div class="flex items-center gap-1">
+                  <button onclick="openSkillCategoryModal('${cat.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-accent-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Edit Category">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button onclick="deleteSkillCategory('${cat.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50" title="Delete Category">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${cat.items.map((skill, idx) => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 hover:border-accent-500/60 transition">
+                  ${esc(skill)}
+                  ${isEditMode ? `
+                    <button onclick="removeSkillItem('${cat.id}', ${idx})" type="button" class="text-slate-400 hover:text-rose-500 ml-0.5" title="Remove">
+                      &times;
+                    </button>
+                  ` : ''}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+          ${isEditMode ? `
+            <form onsubmit="addQuickSkill(event, '${cat.id}')" class="flex gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/60">
+              <input type="text" required placeholder="Add skill..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-accent-500" />
+              <button type="submit" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-accent-600 text-white hover:bg-accent-700 transition">Add</button>
+            </form>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderProjects() {
+      // Build dynamic filter categories
+      const presetCats = ['All', 'Full-Stack', 'AI/ML', 'Real-Time', 'Systems'];
+      const extraCats = new Set();
+      state.projects.forEach(p => (p.categories || []).forEach(c => {
+        if (!presetCats.includes(c)) extraCats.add(c);
+      }));
+      const allFilters = [...presetCats, ...Array.from(extraCats)];
+
+      const filterContainer = document.getElementById('project-filters');
+      filterContainer.innerHTML = allFilters.map(cat => {
+        const active = activeProjectFilter === cat;
+        return `
+          <button onclick="setProjectFilter('${esc(cat)}')" type="button"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+              active
+                ? 'bg-accent-600 text-white shadow-sm'
+                : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-accent-500'
+            }">
+            ${esc(cat)}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = activeProjectFilter === 'All'
+        ? state.projects
+        : state.projects.filter(p => (p.categories || []).includes(activeProjectFilter));
+
+      const grid = document.getElementById('projects-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-500">No projects match this filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(proj => `
+        <article class="rounded-2xl p-6 glass bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 hover:border-accent-500/60 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-5 ${isEditMode ? 'edit-ring' : ''}">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">${esc(proj.title)}</h3>
+                  ${proj.badge ? `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      ${esc(proj.badge)}
+                    </span>
+                  ` : ''}
+                </div>
+                <p class="font-mono text-xs text-slate-500 dark:text-slate-400">${esc(proj.dates)}</p>
+              </div>
+              ${isEditMode ? `
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="openProjectModal('${proj.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-accent-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Edit Project">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="deleteProject('${proj.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50" title="Delete Project">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="flex flex-wrap gap-1.5">
+              ${(proj.techStack || []).map(t => `
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-medium bg-accent-50 dark:bg-accent-950/50 text-accent-700 dark:text-accent-300 border border-accent-200/70 dark:border-accent-800/60">
+                  ${esc(t)}
+                </span>
+              `).join('')}
+            </div>
+
+            <!-- Highlights -->
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${(proj.highlights || []).map(h => `
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-500 shrink-0"></span>
+                  <span>${esc(h)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <!-- Links & Categories Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="flex flex-wrap gap-1.5">
+              ${(proj.categories || []).map(c => `
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${esc(c)}</span>
+              `).join('')}
+            </div>
+            <div class="flex items-center gap-3 text-xs font-semibold">
+              ${proj.liveUrl ? `
+                <a href="${esc(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-accent-600 dark:text-accent-400 hover:underline">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo
+                </a>
+              ` : ''}
+              ${proj.repoUrl ? `
+                <a href="${esc(proj.repoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-accent-500">
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i> Source
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderEducation() {
+      const list = document.getElementById('education-list');
+      list.innerHTML = state.education.map(edu => `
+        <div class="rounded-2xl p-6 glass bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 ${isEditMode ? 'edit-ring' : ''}">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">${esc(edu.institution)}</h3>
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${esc(edu.location)}
+                </span>
+              </div>
+              <p class="text-base font-medium text-accent-600 dark:text-accent-400">${esc(edu.degree)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl font-mono text-xs font-semibold bg-accent-50 dark:bg-accent-950/60 text-accent-700 dark:text-accent-300 border border-accent-200 dark:border-accent-800">
+                GPA: ${esc(edu.gpa)}
+              </span>
+              <span class="px-3 py-1 rounded-xl font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                ${esc(edu.duration)}
+              </span>
+              ${isEditMode ? `
+                <button onclick="openEducationModal('${edu.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-accent-600 hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button onclick="deleteEducation('${edu.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          ${(edu.coursework && edu.coursework.length) ? `
+            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/70">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Relevant Coursework</p>
+              <div class="flex flex-wrap gap-2">
+                ${edu.coursework.map(c => `
+                  <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700/70">
+                    ${esc(c)}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderAchievements() {
+      const list = document.getElementById('achievements-list');
+      list.innerHTML = state.achievements.map(ach => `
+        <div class="rounded-2xl p-4 glass bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 flex items-start justify-between gap-3 ${isEditMode ? 'edit-ring' : ''}">
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="trophy" class="w-4 h-4"></i>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed pt-1">${esc(ach.text)}</p>
+          </div>
+          ${isEditMode ? `
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="openAchievementModal('${ach.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-accent-600 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="deleteAchievement('${ach.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderExtra() {
+      const list = document.getElementById('extra-list');
+      list.innerHTML = state.extracurricular.map(ext => `
+        <div class="rounded-2xl p-5 glass bg-white/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 space-y-3 ${isEditMode ? 'edit-ring' : ''}">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">${esc(ext.organization)}</h3>
+              <p class="text-sm font-medium text-accent-600 dark:text-accent-400">${esc(ext.role)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(ext.dates)}</span>
+              ${isEditMode ? `
+                <button onclick="openExtraModal('${ext.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-accent-600 hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteExtra('${ext.id}')" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            ${(ext.highlights || []).map(h => `
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-500 shrink-0"></span>
+                <span>${esc(h)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. MODAL SYSTEM & EDITORS
+    // =========================================================================
+    function openModal(title, bodyHtml, footerHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-footer').innerHTML = footerHtml;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    const inputCls = 'w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-accent-500';
+    const labelCls = 'block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5';
+
+    // --- Profile Editor ---
+    function openProfileModal() {
+      const p = state.profile;
+      const socialsHtml = p.socials.map((s, i) => `
+        <div class="social-row flex items-center gap-2">
+          <input type="text" placeholder="Label (e.g. GitHub)" value="${esc(s.label)}" class="social-label ${inputCls} w-1/3" />
+          <input type="url" placeholder="https://..." value="${esc(s.url)}" class="social-url ${inputCls} flex-1" />
+          <button type="button" onclick="this.parentElement.remove()" class="p-2 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50">&times;</button>
+        </div>
+      `).join('');
+
+      openModal('Edit Profile & Social Links', `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="${labelCls}">Full Name</label><input id="ep-name" class="${inputCls}" value="${esc(p.name)}" /></div>
+          <div><label class="${labelCls}">Headline / Role</label><input id="ep-headline" class="${inputCls}" value="${esc(p.headline)}" /></div>
+          <div><label class="${labelCls}">Location</label><input id="ep-location" class="${inputCls}" value="${esc(p.location)}" /></div>
+          <div><label class="${labelCls}">Availability Badge</label><input id="ep-avail" class="${inputCls}" value="${esc(p.availability)}" /></div>
+          <div><label class="${labelCls}">Email</label><input id="ep-email" class="${inputCls}" value="${esc(p.email)}" /></div>
+          <div><label class="${labelCls}">Phone</label><input id="ep-phone" class="${inputCls}" value="${esc(p.phone)}" /></div>
+        </div>
+        <div>
+          <label class="${labelCls}">Bio / Tagline</label>
+          <textarea id="ep-bio" rows="3" class="${inputCls}">${esc(p.bio)}</textarea>
+        </div>
+        <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div class="flex items-center justify-between">
+            <label class="${labelCls} mb-0">Social Links</label>
+            <button type="button" onclick="addSocialRow()" class="text-xs font-semibold text-accent-600 dark:text-accent-400 hover:underline">+ Add Link</button>
+          </div>
+          <div id="ep-socials" class="space-y-2">${socialsHtml}</div>
+        </div>
+      `, `
+        <button onclick="closeModal()" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+        <button onclick="saveProfileModal()" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-accent-600 hover:bg-accent-700 text-white">Save Profile</button>
+      `);
+    }
+
+    function addSocialRow() {
+      const container = document.getElementById('ep-socials');
+      const div = document.createElement('div');
+      div.className = 'social-row flex items-center gap-2';
+      div.innerHTML = `
+        <input type="text" placeholder="Label" class="social-label ${inputCls} w-1/3" />
+        <input type="url" placeholder="https://..." class="social-url ${inputCls} flex-1" />
+        <button type="button" onclick="this.parentElement.remove()" class="p-2 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50">&times;</button>
+      `;
+      container.appendChild(div);
+    }
+
+    function saveProfileModal() {
+      const socials = [];
+      document.querySelectorAll('#ep-socials .social-row').forEach(row => {
+        const label = row.querySelector('.social-label').value.trim();
+        const url = row.querySelector('.social-url').value.trim();
+        if (label && url) socials.push({ id: uid('soc'), label, url });
+      });
+      state.profile = {
+        name: document.getElementById('ep-name').value.trim() || 'Shreyasree Das',
+        headline: document.getElementById('ep-headline').value.trim(),
+        location: document.getElementById('ep-location').value.trim(),
+        availability: document.getElementById('ep-avail').value.trim(),
+        email: document.getElementById('ep-email').value.trim(),
+        phone: document.getElementById('ep-phone').value.trim(),
+        bio: document.getElementById('ep-bio').value.trim(),
+        socials
+      };
+      saveState('Profile updated');
+      closeModal();
+      renderAll();
+    }
+
+    // --- Skill Category Editor ---
+    function openSkillCategoryModal(id = null) {
+      const cat = id ? state.skills.find(s => s.id === id) : { category: '', items: [] };
+      openModal(id ? 'Edit Skill Category' : 'Add Skill Category', `
+        <div>
+          <label class="${labelCls}">Category Name</label>
+          <input id="es-cat" class="${inputCls}" value="${esc(cat.category)}" placeholder="e.g. Cloud & DevOps" />
+        </div>
+        <div>
+          <label class="${labelCls}">Skills (comma-separated)</label>
+          <textarea id="es-items" rows="3" class="${inputCls}" placeholder="AWS, Kubernetes, Terraform">${esc(cat.items.join(', '))}</textarea>
+        </div>
+      `, `
+        <button onclick="closeModal()" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700">Cancel</button>
+        <button onclick="saveSkillCategory('${id || ''}')" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-accent-600 text-white">Save</button>
+      `);
+    }
+
+    function saveSkillCategory(id) {
+      const category = document.getElementById('es-cat').value.trim();
+      const items = document.getElementById('es-items').value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!category) return;
+      if (id) {
+        const target = state.skills.find(s => s.id === id);
+        if (target) { target.category = category; target.items = items; }
+      } else {
+        state.skills.push({ id: uid('sk'), category, items });
+      }
+      saveState('Skills updated');
+      closeModal();
+      renderAll();
+    }
+
+    function deleteSkillCategory(id) {
+      state.skills = state.skills.filter(s => s.id !== id);
+      saveState('Skill category removed');
+      renderAll();
+    }
+
+    function removeSkillItem(catId, idx) {
+      const cat = state.skills.find(s => s.id === catId);
+      if (cat) {
+        cat.items.splice(idx, 1);
+        saveState('Skill removed');
+        renderAll();
+      }
+    }
+
+    function addQuickSkill(e, catId) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const val = input.value.trim();
+      if (!val) return;
+      const cat = state.skills.find(s => s.id === catId);
+      if (cat) {
+        cat.items.push(val);
+        saveState('Skill added');
+        renderAll();
+      }
+    }
+
+    // --- Project Editor ---
+    function openProjectModal(id = null) {
+      const p = id ? state.projects.find(x => x.id === id) : {
+        title: '', badge: '', liveUrl: '', repoUrl: '', dates: '', categories: [], techStack: [], highlights: []
+      };
+      openModal(id ? 'Edit Project' : 'Add Project', `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2"><label class="${labelCls}">Project Title</label><input id="epr-title" class="${inputCls}" value="${esc(p.title)}" /></div>
+          <div><label class="${labelCls}">Dates</label><input id="epr-dates" class="${inputCls}" value="${esc(p.dates)}" placeholder="Jun 2026 – Jul 2026" /></div>
+          <div><label class="${labelCls}">Badge (optional)</label><input id="epr-badge" class="${inputCls}" value="${esc(p.badge)}" placeholder="e.g. Live" /></div>
+          <div><label class="${labelCls}">Live URL</label><input id="epr-live" class="${inputCls}" value="${esc(p.liveUrl)}" placeholder="https://..." /></div>
+          <div><label class="${labelCls}">Repo URL</label><input id="epr-repo" class="${inputCls}" value="${esc(p.repoUrl)}" placeholder="https://github.com/..." /></div>
+          <div class="sm:col-span-2"><label class="${labelCls}">Categories (comma-separated)</label><input id="epr-cats" class="${inputCls}" value="${esc((p.categories || []).join(', '))}" placeholder="Full-Stack, AI/ML, Real-Time, Systems" /></div>
+          <div class="sm:col-span-2"><label class="${labelCls}">Tech Stack (comma-separated)</label><input id="epr-tech" class="${inputCls}" value="${esc((p.techStack || []).join(', '))}" placeholder="React.js, Node.js, MongoDB" /></div>
+          <div class="sm:col-span-2"><label class="${labelCls}">Highlights (one bullet per line)</label><textarea id="epr-hi" rows="5" class="${inputCls}">${esc((p.highlights || []).join('\n'))}</textarea></div>
+        </div>
+      `, `
+        <button onclick="closeModal()" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700">Cancel</button>
+        <button onclick="saveProjectModal('${id || ''}')" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-accent-600 text-white">Save Project</button>
+      `);
+    }
+
+    function saveProjectModal(id) {
+      const title = document.getElementById('epr-title').value.trim();
+      if (!title) return;
+      const obj = {
+        id: id || uid('proj'),
+        title,
+        dates: document.getElementById('epr-dates').value.trim(),
+        badge: document.getElementById('epr-badge').value.trim(),
+        liveUrl: document.getElementById('epr-live').value.trim(),
+        repoUrl: document.getElementById('epr-repo').value.trim(),
+        categories: document.getElementById('epr-cats').value.split(',').map(s => s.trim()).filter(Boolean),
+        techStack: document.getElementById('epr-tech').value.split(',').map(s => s.trim()).filter(Boolean),
+        highlights: document.getElementById('epr-hi').value.split('\n').map(s => s.trim()).filter(Boolean)
+      };
+      if (id) {
+        const idx = state.projects.findIndex(p => p.id === id);
+        if (idx !== -1) state.projects[idx] = obj;
+      } else {
+        state.projects.unshift(obj);
+      }
+      saveState('Project saved');
+      closeModal();
+      renderAll();
+    }
+
+    function deleteProject(id) {
+      state.projects = state.projects.filter(p => p.id !== id);
+      saveState('Project deleted');
+      renderAll();
+    }
+
+    function setProjectFilter(cat) {
+      activeProjectFilter = cat;
+      renderProjects();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // --- Education Editor ---
+    function openEducationModal(id = null) {
+      const e = id ? state.education.find(x => x.id === id) : {
+        institution: '', location: '', degree: '', duration: '', gpa: '', coursework: []
+      };
+      openModal(id ? 'Edit Education' : 'Add Education', `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="${labelCls}">Institution</label><input id="eed-inst" class="${inputCls}" value="${esc(e.institution)}" /></div>
+          <div><label class="${labelCls}">Location</label><input id="eed-loc" class="${inputCls}" value="${esc(e.location)}" /></div>
+          <div class="sm:col-span-2"><label class="${labelCls}">Degree</label><input id="eed-deg" class="${inputCls}" value="${esc(e.degree)}" /></div>
+          <div><label class="${labelCls}">Duration</label><input id="eed-dur" class="${inputCls}" value="${esc(e.duration)}" /></div>
+          <div><label class="${labelCls}">GPA / Grade</label><input id="eed-gpa" class="${inputCls}" value="${esc(e.gpa)}" /></div>
+          <div class="sm:col-span-2"><label class="${labelCls}">Coursework (comma-separated)</label><textarea id="eed-cw" rows="3" class="${inputCls}">${esc((e.coursework || []).join(', '))}</textarea></div>
+        </div>
+      `, `
+        <button onclick="closeModal()" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700">Cancel</button>
+        <button onclick="saveEducationModal('${id || ''}')" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-accent-600 text-white">Save</button>
+      `);
+    }
+
+    function saveEducationModal(id) {
+      const institution = document.getElementById('eed-inst').value.trim();
+      if (!institution) return;
+      const obj = {
+        id: id || uid('edu'),
+        institution,
+        location: document.getElementById('eed-loc').value.trim(),
+        degree: document.getElementById('eed-deg').value.trim(),
+        duration: document.getElementById('eed-dur').value.trim(),
+        gpa: document.getElementById('eed-gpa').value.trim(),
+        coursework: document.getElementById('eed-cw').value.split(',').map(s => s.trim()).filter(Boolean)
+      };
+      if (id) {
+        const idx = state.education.findIndex(x => x.id === id);
+        if (idx !== -1) state.education[idx] = obj;
+      } else {
+        state.education.push(obj);
+      }
+      saveState('Education updated');
+      closeModal();
+      renderAll();
+    }
+
+    function deleteEducation(id) {
+      state.education = state.education.filter(x => x.id !== id);
+      saveState('Education removed');
+      renderAll();
+    }
+
+    // --- Achievement Editor ---
+    function openAchievementModal(id = null) {
+      const a = id ? state.achievements.find(x => x.id === id) : { text: '' };
+      openModal(id ? 'Edit Achievement' : 'Add Achievement', `
+        <div>
+          <label class="${labelCls}">Achievement Description</label>
+          <textarea id="eac-text" rows="3" class="${inputCls}">${esc(a.text)}</textarea>
+        </div>
+      `, `
+        <button onclick="closeModal()" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700">Cancel</button>
+        <button onclick="saveAchievementModal('${id || ''}')" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-accent-600 text-white">Save</button>
+      `);
+    }
+
+    function saveAchievementModal(id) {
+      const text = document.getElementById('eac-text').value.trim();
+      if (!text) return;
+      if (id) {
+        const target = state.achievements.find(x => x.id === id);
+        if (target) target.text = text;
+      } else {
+        state.achievements.push({ id: uid('ach'), text });
+      }
+      saveState('Achievement saved');
+      closeModal();
+      renderAll();
+    }
+
+    function deleteAchievement(id) {
+      state.achievements = state.achievements.filter(x => x.id !== id);
+      saveState('Achievement removed');
+      renderAll();
+    }
+
+    // --- Extracurricular Editor ---
+    function openExtraModal(id = null) {
+      const ex = id ? state.extracurricular.find(x => x.id === id) : { organization: '', role: '', dates: '', highlights: [] };
+      openModal(id ? 'Edit Leadership Entry' : 'Add Leadership Entry', `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="${labelCls}">Organization</label><input id="eex-org" class="${inputCls}" value="${esc(ex.organization)}" /></div>
+          <div><label class="${labelCls}">Role</label><input id="eex-role" class="${inputCls}" value="${esc(ex.role)}" /></div>
+          <div class="sm:col-span-2"><label class="${labelCls}">Dates</label><input id="eex-dates" class="${inputCls}" value="${esc(ex.dates)}" /></div>
+          <div class="sm:col-span-2"><label class="${labelCls}">Highlights (one per line)</label><textarea id="eex-hi" rows="3" class="${inputCls}">${esc((ex.highlights || []).join('\n'))}</textarea></div>
+        </div>
+      `, `
+        <button onclick="closeModal()" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700">Cancel</button>
+        <button onclick="saveExtraModal('${id || ''}')" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-accent-600 text-white">Save</button>
+      `);
+    }
+
+    function saveExtraModal(id) {
+      const organization = document.getElementById('eex-org').value.trim();
+      if (!organization) return;
+      const obj = {
+        id: id || uid('ext'),
+        organization,
+        role: document.getElementById('eex-role').value.trim(),
+        dates: document.getElementById('eex-dates').value.trim(),
+        highlights: document.getElementById('eex-hi').value.split('\n').map(s => s.trim()).filter(Boolean)
+      };
+      if (id) {
+        const idx = state.extracurricular.findIndex(x => x.id === id);
+        if (idx !== -1) state.extracurricular[idx] = obj;
+      } else {
+        state.extracurricular.push(obj);
+      }
+      saveState('Leadership updated');
+      closeModal();
+      renderAll();
+    }
+
+    function deleteExtra(id) {
+      state.extracurricular = state.extracurricular.filter(x => x.id !== id);
+      saveState('Entry removed');
+      renderAll();
+    }
+
+    // =========================================================================
+    // 6. EXPORT CLEAN HTML, EXPORT/IMPORT JSON, & RESET
+    // =========================================================================
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCleanHtml() {
+      // Temporarily render in visitor mode to capture clean HTML
+      const prevEdit = isEditMode;
+      const prevFilter = activeProjectFilter;
+      isEditMode = false;
+      activeProjectFilter = 'All';
+      renderAll();
+
+      const mainHtml = document.querySelector('main').innerHTML;
+      const themeClass = state.settings.theme === 'dark' ? 'dark' : '';
+      const accent = state.settings.accent || 'indigo';
+      const safeData = JSON.stringify(state.projects).replace(/</g, '\\u003c');
+
+      const standalone = `<!DOCTYPE html>
+<html lang="en" class="scroll-smooth ${themeClass}" data-accent="${accent}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(state.profile.name)} — ${esc(state.profile.headline)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }, colors: { accent: { 50:'var(--accent-50)',100:'var(--accent-100)',200:'var(--accent-200)',300:'var(--accent-300)',400:'var(--accent-400)',500:'var(--accent-500)',600:'var(--accent-600)',700:'var(--accent-700)',800:'var(--accent-800)',900:'var(--accent-900)' } } } }
+    };
+  <\/script>
+  <script src="https://unpkg.com/lucide@latest"><\/script>
+  <style>${document.querySelector('style').innerHTML}</style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+  <header class="sticky top-0 z-40 glass bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#about" class="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-xl bg-accent-600 text-white flex items-center justify-center font-mono text-sm">${esc(getInitials(state.profile.name))}</span>
+        <span>${esc(state.profile.name)}</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="px-3 py-2 rounded-lg hover:text-accent-500">About</a>
+        <a href="#skills" class="px-3 py-2 rounded-lg hover:text-accent-500">Skills</a>
+        <a href="#projects" class="px-3 py-2 rounded-lg hover:text-accent-500">Projects</a>
+        <a href="#education" class="px-3 py-2 rounded-lg hover:text-accent-500">Education</a>
+        <a href="#achievements" class="px-3 py-2 rounded-lg hover:text-accent-500">Achievements</a>
+        <a href="#leadership" class="px-3 py-2 rounded-lg hover:text-accent-500">Leadership</a>
+      </nav>
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+      </button>
+    </div>
+  </header>
+  <main class="hero-glow">${mainHtml}</main>
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 mt-12 text-center text-sm text-slate-500">
+    &copy; ${new Date().getFullYear()} ${esc(state.profile.name)}
+  </footer>
+  <script>
+    function copyText(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);}
+    if(window.lucide) lucide.createIcons();
+  <\/script>
+</body>
+</html>`;
+
+      isEditMode = prevEdit;
+      activeProjectFilter = prevFilter;
+      renderAll();
+
+      const slug = (state.profile.name || 'portfolio').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      downloadFile(`${slug}-portfolio.html`, standalone, 'text/html');
+      showToast('Standalone HTML exported!');
+    }
+
+    function openResetModal() {
+      openModal('Reset to Original CV?', `
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          This will discard all custom edits saved in your browser and restore Shreyasree Das's original CV data. This action cannot be undone.
+        </p>
+      `, `
+        <button onclick="closeModal()" type="button" class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700">Cancel</button>
+        <button onclick="confirmReset()" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">Reset Everything</button>
+      `);
+    }
+
+    function confirmReset() {
+      state = cloneDefault();
+      saveState('Restored original CV');
+      closeModal();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+      saveState(`${state.settings.theme === 'dark' ? 'Dark' : 'Light'} theme enabled`);
+      applyAppearance();
+    });
+
+    document.getElementById('edit-mode-toggle').addEventListener('click', () => {
+      isEditMode = !isEditMode;
+      renderAll();
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    document.querySelectorAll('[data-accent-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.settings.accent = btn.getAttribute('data-accent-pick');
+        saveState('Accent color updated');
+        applyAppearance();
+      });
+    });
+
+    document.getElementById('btn-add-skill-cat').addEventListener('click', () => openSkillCategoryModal());
+    document.getElementById('btn-add-project').addEventListener('click', () => openProjectModal());
+    document.getElementById('btn-add-education').addEventListener('click', () => openEducationModal());
+    document.getElementById('btn-add-achievement').addEventListener('click', () => openAchievementModal());
+    document.getElementById('btn-add-extra').addEventListener('click', () => openExtraModal());
+
+    document.getElementById('btn-export-html').addEventListener('click', exportCleanHtml);
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      downloadFile('portfolio-data.json', JSON.stringify(state, null, 2), 'application/json');
+      showToast('JSON backup exported');
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.profile) {
+            state = { ...cloneDefault(), ...parsed };
+            saveState('Portfolio imported from JSON');
+            renderAll();
+          } else {
+            showToast('Invalid JSON format');
+          }
+        } catch (err) {
+          showToast('Failed to parse JSON file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-reset-cv').addEventListener('click', openResetModal);
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
